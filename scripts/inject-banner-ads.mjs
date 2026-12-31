@@ -1,0 +1,7 @@
+import { readFile,writeFile } from "node:fs/promises";
+const path="index.html";let h=await readFile(path,"utf8");
+if(!h.includes('data-es-ad-slot=')){
+const start=h.match(/<main\b[^>]*>/i);if(!start)throw Error("Banner ads: main not found");const mi=h.indexOf(start[0])+start[0].length;h=h.slice(0,mi)+"<aside class=\"es-ad-slot es-ad-slot--premium\" data-es-ad-slot=\"premium\" aria-label=\"Advertising space\" hidden></aside>"+h.slice(mi);
+let first=h.indexOf("</section>",mi);if(first<0)throw Error("Banner ads: first section not found");first+="</section>".length;h=h.slice(0,first)+"<aside class=\"es-ad-slot es-ad-slot--compact\" data-es-ad-slot=\"compact\" aria-label=\"Advertising space\"><div class=\"es-ad-house\"><div><span>Advertising opportunity</span><strong>Put your business here.</strong><small>Banner placements from $39 CAD per 30 days.</small></div><a href=\"/advertise.html#banner-rates\">View advertising options</a></div></aside>"+h.slice(first);
+const end=h.lastIndexOf("</main>");if(end<0)throw Error("Banner ads: main close missing");h=h.slice(0,end)+"<aside class=\"es-ad-slot es-ad-slot--content\" data-es-ad-slot=\"content\" aria-label=\"Advertising space\" hidden></aside>"+h.slice(end);
+h=h.replace("</head>","<link rel=\"stylesheet\" href=\"/banner-ads.css\">"+"</head>").replace("</body>","<script defer src=\"/ad-inventory.js\"></script>"+"</body>");await writeFile(path,h,"utf8")}
