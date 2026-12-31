@@ -23,7 +23,7 @@
   }
   document.addEventListener('click', function (event) {
     const anchor = event.target.closest && event.target.closest('a[href]');
-    if (!anchor) return;
+    if (!anchor || anchor.classList.contains('es-ad-paid-link')) return;
     let url;
     try { url = new URL(anchor.href, location.href); } catch (_) { return; }
     if (!/^https?:$/.test(url.protocol)) return;
